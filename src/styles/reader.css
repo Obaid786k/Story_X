@@ -1,0 +1,194 @@
+/* ---------- Rang: note ke prakar ---------- */
+[data-kind="fix"] { --k: var(--bindi); }
+[data-kind="idea"] { --k: var(--haldi); }
+[data-kind="ask"] { --k: var(--neela); }
+[data-kind="voice"] { --k: var(--mehndi); }
+
+/* ---------- Kahani ka panna ---------- */
+.reader { min-height: 100dvh; background: var(--sheet); }
+.leaf { padding: 26px 20px calc(110px + var(--safe-b)); max-width: 760px; margin: 0 auto; }
+.episode-head { margin-bottom: 24px; }
+.episode-head h1 { display: flex; align-items: center; gap: 16px; }
+.episode-head .num { font: 400 72px/1 var(--display); font-variant-numeric: lining-nums; }
+.episode-head .title { font: 400 27px/1.35 var(--display); }
+.episode-head .row { margin-top: 14px; flex-wrap: nowrap; }
+.episode-head .row .input:first-child { flex: 1; min-width: 0; }
+.episode-head .hint { margin-top: 8px; gap: 4px 16px; }
+.hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink-2); font-size: 15px; }
+.hint button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+
+.story { font: 400 var(--read-size)/var(--read-lead) var(--read-font); }
+.para { position: relative; padding: 0.32em 0; scroll-margin: calc(80px + var(--safe-t)) 0 120px; }
+.para p { display: inline; outline-offset: 6px; }
+.story mark { color: inherit; background: none; border-bottom: 2px solid var(--k); cursor: pointer; }
+.story mark[data-on], .reader[data-mode="edit"] .story mark { background: color-mix(in srgb, var(--k) var(--tint), transparent); }
+.marker {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 8px; padding: 0 5px;
+  border-radius: 11px; border: 2px solid var(--k); color: var(--ink); vertical-align: 0.12em;
+  font: 600 13px/1 var(--ui); position: relative;
+}
+.marker::after { content: ""; position: absolute; inset: -11px -9px; }
+
+.reader[data-mode="edit"] .para {
+  margin: 0 -14px; padding: 0.42em 14px; border-left: 4px solid transparent; padding-left: 10px; cursor: pointer;
+}
+.reader[data-mode="edit"] .para[data-selected] { background: var(--select); border-left-color: var(--haldi); }
+.reader[data-mode="read"] .para[data-selected] p { background: var(--select); box-shadow: 0 0 0 4px var(--select); border-radius: 2px; }
+@media (hover: hover) { .reader[data-mode="edit"] .para:hover:not([data-selected]) { background: var(--sunk); } }
+.reader[data-mode="edit"] .story .slot + .slot { border-top: 1px dashed var(--line); }
+
+.add-top { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-bottom: 6px; font: 600 15px/1.3 var(--ui); color: var(--ink-2); }
+@media (hover: hover) { .add-top:hover { color: var(--ink); } }
+
+.writing { display: block; width: fit-content; margin-top: 4px; padding: 1px 9px; border-radius: 4px; font: 600 14px/1.6 var(--ui); color: #fff; background: var(--ink-2); }
+
+/* ---------- Upar ki patti ---------- */
+.top {
+  position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: 2px;
+  min-height: calc(56px + var(--safe-t)); padding: var(--safe-t) 6px 0; background: var(--sheet); border-bottom: 1px solid var(--line);
+  transition: transform 0.2s;
+}
+.top .where { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 17px; margin-right: auto; padding: 0 6px; opacity: 1; }
+.top .segments { margin: 0 10px; }
+.people { display: flex; margin-right: 4px; }
+.people .face + .face { margin-left: -6px; }
+.people .face { box-shadow: 0 0 0 2px var(--sheet); }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bindi); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- Paragraph ke kaam ---------- */
+.strip { display: flex; }
+.strip button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font: 600 15px/1.2 var(--ui); }
+
+/* ---------- Likhna ---------- */
+.write { margin: 6px -14px; padding: 12px 14px 14px; background: var(--select); border-left: 4px solid var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.5; }
+.write textarea, .write-full textarea {
+  display: block; width: 100%; border: 0; padding: 0; background: none; resize: none; outline: none; overflow: hidden;
+  font: 400 var(--read-size)/var(--read-lead) var(--read-font);
+}
+.write .row { margin-top: 12px; }
+.write .hint { margin-bottom: 8px; }
+.write .row .hint { margin: 0 0 0 auto; font-size: 14px; }
+.write .form-error { margin-top: 8px; }
+@media (hover: none) { .mouse-only { display: none; } }
+.write-full { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 20px calc(16px + var(--safe-b)); overflow: auto; }
+.write-full textarea { flex: 1; min-height: 140px; overflow: auto; }
+.write-full .context { font: 400 16px/1.6 var(--serif); color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: none; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.clash { display: grid; gap: 12px; }
+.clash .diff { background: var(--sheet); padding: 12px 14px; border-radius: 8px; max-height: 46vh; overflow: auto; }
+
+/* ---------- Notes ---------- */
+.notes, .drawer > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.notes > .chip, .drawer > div > .chip { justify-self: start; }
+.note { background: var(--sheet); border: 1px solid var(--line); border-left: 5px solid var(--k); border-radius: 4px 10px 10px 4px; padding: 11px 13px; font-size: 16px; line-height: 1.5; }
+.note header { display: flex; align-items: center; gap: 7px; font-size: 15px; }
+.note time { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.note .kind { margin-left: auto; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.note .quote { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; width: 100%; text-align: left; margin: 6px 0 0; padding: 5px 0 5px 10px; min-height: 38px; border-left: 2px solid var(--line); font: 400 16px/1.6 var(--serif); color: var(--ink-2); opacity: 1; }
+.note-text { white-space: pre-line; margin-top: 6px; }
+.note .hint { margin-top: 6px; font-size: 14.5px; }
+.note[data-done] { opacity: 0.68; }
+.note[data-done] > .note-text { text-decoration: line-through; text-decoration-color: var(--ink-2); }
+.note .replies { margin-top: 10px; display: grid; gap: 9px; border-top: 1px solid var(--line); padding-top: 9px; }
+.note .replies .note-text { margin-top: 0; }
+.note .reply { display: flex; gap: 8px; margin-top: 10px; }
+.note .reply .input { min-height: 40px; padding: 6px 11px; }
+.note footer { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 6px 0 -7px; }
+.note footer button { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; font-weight: 600; font-size: 15px; }
+.note footer .sure { color: var(--bindi); }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.kinds button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 19px; font-weight: 600; font-size: 15px; }
+.kinds button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.composer { display: grid; gap: 12px; }
+.composer blockquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--haldi); font: 400 17px/1.6 var(--serif); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.note .composer { margin-top: 10px; }
+
+.picked { z-index: 30; display: flex; background: var(--ink); color: var(--sheet); border-radius: 10px; box-shadow: var(--lift); }
+.picked button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
+.picked button + button { border-left: 1px solid color-mix(in srgb, var(--sheet) 25%, transparent); }
+
+/* ---------- Aakhir me ---------- */
+.turn { margin-top: 46px; padding-top: 8px; border-top: 2px solid var(--ink); display: grid; justify-items: start; gap: 18px; }
+.turn .resume { margin-top: 18px; }
+.turn p { margin-top: 16px; color: var(--ink-2); }
+
+/* ---------- Episodes ki list ---------- */
+.index-list a { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; padding: 6px 10px 6px 4px; border-radius: 8px; }
+.index-list b { font: 400 23px/1 var(--display); text-align: center; padding-top: 3px; }
+.index-list a > span:not(.badge) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.index-list a[aria-current] { background: var(--ink); color: var(--sheet); }
+@media (hover: hover) { .index-list a:hover:not([aria-current]) { background: var(--sunk); } }
+
+.text-settings { display: grid; gap: 20px; }
+.text-settings > div { display: grid; gap: 8px; }
+.text-settings > div > span { font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.stepper .btn { width: 60px; font-family: var(--serif); }
+.steps { flex: 1; display: flex; gap: 5px; }
+.steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps i[data-on] { background: var(--ink); }
+
+/* ================= MOBILE: ek haath se, sab kuch angoothe ke paas ================= */
+@media (max-width: 719.98px) {
+  .dock {
+    position: fixed; z-index: 12; inset: auto 0 0; display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px calc(9px + var(--safe-b)); background: var(--sheet); border-top: 1px solid var(--line); transition: transform 0.2s;
+  }
+  .dock .segments { flex: 1; }
+  .dock .strip { flex: 1; justify-content: space-between; margin: -9px -8px; }
+  .dock .strip button { flex: 1; flex-direction: column; gap: 4px; min-height: 62px; font-size: 13.5px; }
+  .dock .btn { padding-left: 13px; padding-right: 13px; }
+  .dock .segments button { padding: 0 6px; }
+  .reader[data-bars="off"] .top { transform: translateY(-101%); }
+  .reader[data-bars="off"] .dock { transform: translateY(101%); }
+  .picked { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + var(--safe-b)); }
+}
+
+/* ================= TABLET: bada panna, daayin taraf se khulne wala panel ================= */
+@media (min-width: 720px) {
+  .reader { background: var(--ground); }
+  .leaf { background: var(--sheet); padding: 44px 56px 90px; min-height: calc(100dvh - 60px); }
+  .top { min-height: calc(62px + var(--safe-t)); padding: var(--safe-t) 14px 0; }
+  .episode-head .num { font-size: 96px; }
+  .episode-head .title { font-size: 34px; }
+  .reader[data-mode="edit"] .para, .write { margin-left: -28px; margin-right: -28px; padding-left: 24px; padding-right: 28px; }
+  .slot .strip { margin: 0 -28px; padding: 2px 16px 8px 20px; background: var(--select); border-left: 4px solid var(--haldi); flex-wrap: wrap; }
+  .slot .strip button { min-height: 44px; padding: 0 13px; border-radius: 8px; }
+  .drawer {
+    position: fixed; z-index: 14; top: calc(62px + var(--safe-t)); right: 0; bottom: 0; width: 384px; display: flex; flex-direction: column;
+    background: var(--sunk); border-left: 1px solid var(--line); box-shadow: var(--lift); animation: slide 0.2s ease-out;
+  }
+  .drawer > header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; }
+  .drawer h2 { font-size: 19px; }
+  .drawer > div { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 4px 16px 24px; }
+  .drawer .composer:not(.note .composer) { background: var(--sheet); padding: 14px; border-radius: 10px; border: 1px solid var(--line); }
+  @keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+}
+/* Tablet aada (landscape): panel kahani ko dhakta nahi, bagal me baithta hai. */
+@media (min-width: 1000px) and (max-width: 1179.98px) {
+  .reader[data-panel] .desk { padding-right: 384px; }
+  .reader[data-panel] .leaf { padding-left: 44px; padding-right: 44px; }
+  .drawer { box-shadow: none; }
+}
+@media (hover: hover) { .slot .strip button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); } }
+
+/* ================= LAPTOP: episodes, kahani, aur haashiye me notes ================= */
+@media (min-width: 1180px) {
+  .reader { display: grid; grid-template: auto 1fr / 236px minmax(0, 1fr); }
+  .index { grid-row: 1 / -1; position: sticky; top: 0; height: 100dvh; overflow: auto; background: var(--sheet); border-right: 1px solid var(--line); padding: 8px; }
+  .index-home { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 8px; font-weight: 600; margin-bottom: 6px; }
+  .index-list a { min-height: 44px; }
+  .index-list a > span:not(.badge) { font-size: 15.5px; }
+  .top { grid-column: 2; padding-left: 22px; }
+  .desk { grid-column: 2; display: flex; justify-content: center; align-items: stretch; min-width: 0; }
+  .leaf { flex: 0 1 800px; margin: 0; padding: 48px 72px 110px; min-width: 0; min-height: calc(100dvh - 62px); }
+  .pane { flex: 0 0 326px; padding: 22px 16px 40px 18px; min-width: 0; }
+  .pane:not(.marginal) { position: sticky; top: 62px; height: calc(100dvh - 62px); overflow: auto; }
+  .pane .chip { margin-bottom: 12px; }
+  .pane .group > h2 { font-size: 16px; }
+  .margin { position: relative; }
+  .margin > div { position: absolute; top: 0; left: 0; right: 0; transition: transform 0.18s; }
+  .margin .note { cursor: pointer; }
+  .margin .note[data-open] { cursor: auto; box-shadow: var(--lift); border-color: var(--k); }
+  .margin .note:not([data-open]) .note-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .margin .composer:not(.note .composer) { background: var(--sheet); padding: 13px; border-radius: 10px; box-shadow: var(--lift); }
+}
